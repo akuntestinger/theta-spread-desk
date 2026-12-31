@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+theta-state.json
+agent-private.json
+*.private.txt
