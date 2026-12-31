@@ -12,17 +12,19 @@ from pathlib import Path
 import shutil
 import sys
 
+BIND_FILENAME = "PREDICTED.json"  # theta-spread-desk bind receipt, copied verbatim
+
 
 def main() -> int:
     bot_dir = Path(os.environ.get("MAKEFUN_BOT_DIR", "/bot"))
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    src = bot_dir / "PREDICTED.json"
-    dst = output_dir / "PREDICTED.json"
+    src = bot_dir / BIND_FILENAME
+    dst = output_dir / BIND_FILENAME
     try:
         shutil.copyfile(src, dst)
     except OSError as exc:
-        print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
+        print(f"{BIND_FILENAME} could not be copied from {bot_dir}: {exc}", file=sys.stderr)
         return 1
     return 0
 
